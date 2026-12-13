@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cancelled Plans — storefront preview with AI shopping assistant</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+<style>
+:root{--bg:#f2f0ea;--ink:#111111;--acc:#111111;--acc2:#d4452b;--line:rgba(0,0,0,.12);--serif:'Space Grotesk',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 5vw}
+.logo{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.01em;text-decoration:none}
+nav a{margin-left:22px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;opacity:.75}
+nav a:hover{opacity:1}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:0;min-height:520px;border-bottom:1px solid var(--line)}
+.hero .copy{padding:9vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2);font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);line-height:1.05;font-weight:700}
+.hero p{max-width:46ch;opacity:.8}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:13px 22px;font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.hero .pic{background:#ddd center/cover no-repeat;min-height:320px}
+section{padding:56px 5vw}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-family:var(--serif);font-size:32px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;padding:8px 14px;border-radius:99px;font:500 13px Inter;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
+.card{text-decoration:none;display:block}
+.card .im{aspect-ratio:4/5;background:#e6e2da;border-radius:2px;position:relative;overflow:hidden}.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.card .im i{position:absolute;left:10px;top:10px;background:var(--acc2);color:#fff;font:600 11px Inter;font-style:normal;padding:4px 8px;letter-spacing:.06em}
+.card h3{font:500 15px Inter;margin-top:10px}
+.card .pr{margin-top:2px;font-weight:600}
+.card .pr s{opacity:.5;font-weight:400;margin-left:6px}
+.card:hover .im{filter:brightness(.96)}
+.strip{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:34px 5vw;font-size:14px}
+.strip b{display:block;font-family:var(--serif);font-size:20px;margin-bottom:4px}
+footer{padding:30px 5vw 90px;font-size:12px;opacity:.65;border-top:1px solid var(--line)}
+/* assistant */
+#ai-btn{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--acc);color:#fff;border:0;border-radius:99px;padding:14px 20px;font:600 14px Inter;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+#ai{position:fixed;right:20px;bottom:20px;z-index:60;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 40px));background:#fff;color:#1a1a1a;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+#ai.open{display:flex}
+#ai header{position:static;background:var(--acc);color:#fff;border:0;padding:14px 16px}
+#ai header b{font-family:var(--serif);font-size:17px}
+#ai header small{display:block;opacity:.8;font-size:12px}
+#ai header button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#faf9f7}
+.m{max-width:88%;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.45}
+.m.bot{background:#fff;border:1px solid #eee;align-self:flex-start}
+.m.me{background:var(--acc);color:#fff;align-self:flex-end}
+.pc{display:flex;gap:10px;align-items:center;border:1px solid #eee;background:#fff;border-radius:10px;padding:8px;text-decoration:none;color:inherit;align-self:stretch}
+.pc .t{width:54px;height:66px;background:#eee center/cover;border-radius:6px;flex:none}
+.pc b{font-size:13px;font-weight:500;display:block}
+.pc span{font-size:13px;font-weight:600}
+.sug{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px;background:#faf9f7}
+.sug button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:6px 11px;font:12px Inter;cursor:pointer}
+#f{display:flex;border-top:1px solid #eee}
+#f input{flex:1;border:0;padding:14px;font:14px Inter;outline:0}
+#f button{border:0;background:none;color:var(--acc);font-weight:600;padding:0 16px;cursor:pointer}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{order:-1;min-height:280px}.strip{grid-template-columns:1fr}nav{display:none}#ai{right:6px;bottom:6px;height:calc(100vh - 12px)}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">Cancelled Plans</a><nav><a href="#shop">Shop</a><a href="#" onclick="openAI();return false">Ask the assistant</a></nav></header>
+
+<div class="hero">
+  <div class="copy">
+    <div class="eyebrow">Apparel and objects made from industrial waste</div>
+    <h1 id="h1">Cancelled Plans</h1>
+    <p id="lead">Apparel and objects made from industrial waste. This preview uses Cancelled Plans&#x27;s own catalogue, products and prices.</p>
+    <div class="btns"><a class="btn" href="#shop">Shop the collection</a><button class="btn ghost" onclick="openAI()">Ask the shopping assistant</button></div>
+  </div>
+  <div class="pic"><img id="heropic" src="https://cdn.shopify.com/s/files/1/0105/7374/2135/files/CP-NOTEBOOK-GIF.gif?width=900" alt="Between Plans Notebook" width="1100" height="900" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+
+<section id="shop">
+  <div class="sh"><div><h2>Shop</h2><p id="count" style="opacity:.65;margin-top:4px"></p></div><div class="chips" id="chips"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="strip" id="strip"></div>
+<footer id="foot"></footer>
+
+<button id="ai-btn" onclick="openAI()">✦ Ask Cancelled Plans</button>
+<div id="ai" role="dialog" aria-label="Shopping assistant">
+  <header><div><b>Cancelled Plans assistant</b><small>Searches this catalogue. Tell it what you need and your budget.</small></div><button onclick="closeAI()" aria-label="Close">×</button></header>
+  <div id="msgs"></div>
+  <div class="sug" id="sug"></div>
+  <form id="f"><input id="q" placeholder="e.g. something under 2000" autocomplete="off"><button>Send</button></form>
+</div>
+
+<script>
+const P=[{"t": "Between Plans Notebook", "h": "between-plans-notebook", "pr": 349.0, "cp": null, "ty": "Book", "tg": ["Classis"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/CP-NOTEBOOK-GIF.gif", "d": "Description: A notebook for the plans you make, and the ones you cancel. The Between Plans Notebook is built for structure and spontaneity. Use it to map your w", "f": 1}, {"t": "INDUSTRIAL CHIC JACKET", "h": "industrial-chic-jacket", "pr": 20000.0, "cp": null, "ty": "", "tg": ["episode1"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/Screenshot_2025-11-17_150942.png", "d": "From our first aluminium experiments, bold forms where raw metal meets the classic leather silhouette. Material & Technique: Cloth bag woven with aluminium.", "f": 1}, {"t": "FLIGHT MODE SUITCASE", "h": "flight-mode-suitcase", "pr": 32000.0, "cp": null, "ty": "", "tg": ["episode1"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/Malle_ecomsep_9094copy.jpg", "d": "Luggage with an uncompromising presence, one that speaks louder than words. Material & Technique: Suitcase with raw aluminium detailing.", "f": 1}, {"t": "URBAN ARMOUR BACKPACK", "h": "urban-armour-backpack", "pr": 12000.0, "cp": null, "ty": "", "tg": ["episode1"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/CANCELLLEDPLANS-98.jpg", "d": "Everyday function, reimagined through industrial craft. Material & Technique: Black leather with raw aluminium", "f": 1}, {"t": "GYM CLASS HERO DUFFEL", "h": "gym-class-hero-duffel", "pr": 26000.0, "cp": null, "ty": "", "tg": ["episode1"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/CANCELLLEDPLANS-258_1.jpg", "d": "Travel gear with the grit and glint of industrial detail. Material & Technique: Black leather with raw aluminium", "f": 1}, {"t": "FROSTED METAL BAG", "h": "frosted-metal-bag", "pr": 7500.0, "cp": null, "ty": "", "tg": ["episode1"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/CANCELLLEDPLANS-147.jpg", "d": "Clean lines, white leather, and aluminium. This is minimalism with an edge. Material & Technique: White leather with raw aluminium accents", "f": 1}, {"t": "CHROMATIC CARRY-ON", "h": "chromatic-carry-on", "pr": 18000.0, "cp": null, "ty": "", "tg": ["Design Democracy"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/Malle_ecomsep_9118copy.jpg", "d": "A playful weave of colour and alloy, made simply to experiment. Material & Technique: Cloth bag woven with aluminium.", "f": 1}, {"t": "TABLE TALK", "h": "table-talk", "pr": 125000.0, "cp": null, "ty": "", "tg": ["Design Democracy"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/1K2A0040000.jpg", "d": "Handloom-woven runner, endlessly scalable–functional textile and art installation in one. Material & Technique: Woven aluminium motifs on handloom, double-sided", "f": 1}, {"t": "ALLOY IN COLOUR (SET OF 2)", "h": "alloy-in-colour", "pr": 80000.0, "cp": null, "ty": "", "tg": ["Design Democracy"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/Malle_ecomsep_9106copy.png", "d": "Vivid woven grids in three aluminium shades; striking experiments in scale and surface. Material & Technique: Wool, aluminium and wooden frames; handwoven", "f": 1}, {"t": "MOTIFS IN  MONUMENT", "h": "motifs-in-monument", "pr": 225000.0, "cp": null, "ty": "", "tg": ["Design Democracy"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/BIG_WEAVE_4.png", "d": "What began as experiment becomes statement; geometric motifs scaled up into art, with potential to grow into entire walls. Material & Technique: Wool, aluminium", "f": 1}, {"t": "THE CHAIR OF CONVERSATION (SET OF 2)", "h": "the-chair-of-conversation", "pr": 130000.0, "cp": null, "ty": "", "tg": ["Design Democracy"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/PIC0254444.png", "d": "A seat that proves function and craft can be equally unforgettable. Material & Technique: Wool, aluminium and a wooden frame; handwoven", "f": 1}, {"t": "THE FIRST DRAFTS (SET OF 9)", "h": "the-first-drafts", "pr": 90000.0, "cp": null, "ty": "", "tg": ["Design Democracy"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/PIC024900001111.png", "d": "An experimental showcase of weaving motifs: nine squares that stand alone yet come alive when placed together. Material & Technique: Wool, aluminium and wooden ", "f": 1}, {"t": "Peekay x CP two", "h": "peekay-x-cancelled-plans-100-recycled-cotton-white-heart-sweatshirts", "pr": 1500.0, "cp": 3000.0, "ty": "", "tg": ["legacyshopify", "Peekay x Cancelled Plans", "peekayxcp", "Sweat Shirt"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/lAC1knjQ.jpg", "d": "Peekay x Cancelled Plans Peekay is a musician from Hyderabad who has been creating waves with her music in the Indie genre across India. She is a rising talent ", "f": 1}, {"t": "Peekay x CP three", "h": "peekay-x-cancelled-plans-100-recycled-cotton-black-heart-dress", "pr": 1500.0, "cp": 3000.0, "ty": "", "tg": ["hoodie", "legacyshopify", "Peekay x Cancelled Plans", "peekayxcp"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/2022-02-1410.02.153.jpg", "d": "Peekay x Cancelled Plans Peekay is a musician from Hyderabad who has been creating waves with her music in the Indie genre across India. She is a rising talent ", "f": 1}, {"t": "100% Recycled Cotton Sweatshirt w DOGUE 3", "h": "100-recycled-cotton-sweatshirt-w-dogue-3", "pr": 4000.0, "cp": null, "ty": "Sweatshirt", "tg": ["aditi", "legacyshopify", "Men", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/1_8c2e7c1a-a423-4c2b-b7a4-d80c59fa4562.jpg", "d": "Made from 100% Recycled Cotton STYLE Sweatshirt SHIPPING Ships within 4-6 weeks MATERIAL Made from 100% recycled cotton (COT)", "f": 1}, {"t": "100% Recycled Cotton Sweatshirt w DOGUE 2", "h": "100-recycled-cotton-sweatshirt-w-dogue-2", "pr": 4000.0, "cp": null, "ty": "Sweatshirt", "tg": ["aditi", "legacyshopify", "Men", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/IMG_3279.jpg", "d": "Made from 100% Recycled Cotton STYLE Sweatshirt SHIPPING Ships within 4-6 weeks MATERIAL Made from 100% recycled cotton (COT)", "f": 1}, {"t": "Jayanti Reddy x Cancelled Plans 100 % Recycled cotton Sweatshirt  White and Gold", "h": "jayanti-reddy-x-cancelled-plans-100-recycled-cotton-sweatshirt-white-and-gold", "pr": 5499.0, "cp": null, "ty": "Sweatshirt", "tg": ["jayantireddy", "legacyshopify", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/2_b270df16-fdba-45a1-baf9-29ec00ed849f.jpg", "d": "This product is handcrafted from unconventional materials and may have some subtle yet delightful imperfections.", "f": 1}, {"t": "Jayanti Reddy x Cancelled Plans 100 % Recycled cotton Sweatshirt  Black and Gold Stacked", "h": "jayanti-reddy-x-cancelled-plans-100-recycled-cotton-sweatshirt-black-and-gold-stacked-1", "pr": 5499.0, "cp": null, "ty": "Sweatshirt", "tg": ["jayantireddy", "legacyshopify", "Men", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/2_b4b8021e-3552-4ad0-b0f2-0c9945994a63.jpg", "d": "This product is handcrafted from unconventional materials and may have some subtle yet delightful imperfections.", "f": 1}, {"t": "Jayanti Reddy x Cancelled Plans 100 % Recycled cotton Sweatshirt  Black and Gold", "h": "jayanti-reddy-x-cancelled-plans-100-recycled-cotton-sweatshirt-black-and-gold", "pr": 5499.0, "cp": null, "ty": "Sweatpant", "tg": ["jayantireddy", "legacyshopify", "Men", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/2_ac57180b-8efd-4a83-a108-6f7bee4b9702.jpg", "d": "This product is handcrafted from unconventional materials and may have some subtle yet delightful imperfections.", "f": 1}, {"t": "Glitch TV Sweatshirt", "h": "glitch-tv-sweatshirt", "pr": 4999.0, "cp": null, "ty": "Sweatshirt", "tg": ["legacyshopify", "Men", "Peekay x Cancelled Plans", "peekayxcp", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/2_1d4992dc-f08b-4d24-b660-428d2ed4afc7.jpg", "d": "Made from 100% recycled cotton, delicately hand-embroidered with sock manufacturing waste. We will match the color as closely as possible however each piece is ", "f": 1}, {"t": "100% Recycled Cotton SweatShirt w Barcode", "h": "100-recycled-cotton-sweatshirt-w-barcode", "pr": 4999.0, "cp": null, "ty": "Sweatshirt", "tg": ["aditi", "legacyshopify", "Men", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/2_259bc16a-de61-4a74-972f-91b9e31321d7.jpg", "d": "This product is handcrafted from unconventional materials and may have some subtle yet delightful imperfections.", "f": 1}, {"t": "Classics Joggers Women", "h": "classics-black-joggers-copy", "pr": 799.0, "cp": 999.0, "ty": "Jogger", "tg": ["Bottom", "Classics", "Jogger", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/1_0fe9f67b-19e2-4d85-ae50-348a16726b8d.gif", "d": "Whether it’s a morning workout, an evening stroll, a lazy noon nap, or a midnight movie marathon, our Classic Joggers have you covered. These joggers are made f", "f": 1}, {"t": "Off-Duty Socks", "h": "off-duty-socks", "pr": 499.0, "cp": 559.0, "ty": "socks", "tg": ["accesories", "Men", "socks", "Unisex", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/Malle_Socks.gif", "d": "Comfortable. Versatile. Low effort, high reward. These ribbed crew socks are made from bamboo and built for everyday wear. The retro stripe detailing gives them", "f": 1}, {"t": "Every Little Thing Bag", "h": "every-little-thing-bag", "pr": 3999.0, "cp": 3999.0, "ty": "Clutch", "tg": ["Bag", "dec24", "lovemedo", "Unisex", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/1_2a0d069c-fd41-410d-b331-a59613185d84.gif", "d": "This bag is your perfect companion for carrying the small joys of life. Its sleek design has enough room for all your essentials—phone, wallet, keys, and maybe ", "f": 1}, {"t": "100% Recycled Cotton Sweatshirt w CLEOCATRA 2", "h": "100-recycled-cotton-sweatshirt-w-cleokatra-2", "pr": 2000.0, "cp": 4000.0, "ty": "", "tg": ["aditi", "legacyshopify", "Men", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/1_127a48ca-a29e-4446-b995-5a04856e937e.jpg", "d": "Made from 100% Recycled Cotton STYLE Sweatshirt SHIPPING Ships within 4-6 weeks MATERIAL Made from 100% recycled cotton (COT)", "f": 0}, {"t": "100% Recycled Cotton Sweatshirt w CLEOCATRA 1", "h": "100-recycled-cotton-sweatshirt-w-cleocatra-3", "pr": 2000.0, "cp": 4000.0, "ty": "", "tg": ["aditi", "legacyshopify", "Men", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/IMG_3190.jpg", "d": "Made from 100% Recycled Cotton STYLE Sweatshirt SHIPPING Ships within 4-6 weeks MATERIAL Made from 100% recycled cotton (COT)", "f": 0}, {"t": "100% Recycled Cotton Sweatshirt w DOGUE 1", "h": "products-100-recycled-cotton-sweatshirt-w-dogue-1", "pr": 2000.0, "cp": 4000.0, "ty": "", "tg": ["aditi", "legacyshopify", "Men", "Sweat Shirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/1_c605619b-e484-41bf-9b4a-b5af2cd55ad4.jpg", "d": "Made from 100% Recycled Cotton STYLE Sweatshirt SHIPPING Ships within 3 - 5 Days MATERIAL Made from 100% recycled cotton (COT)", "f": 0}, {"t": "Flex Sock Tote", "h": "flex-sock-tote", "pr": 1000.0, "cp": 0.0, "ty": "", "tg": ["Accessory", "Bag", "legacyshopify", "Tote", "travel"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/products/WhatsAppImage2020-09-14at2.44.08PM_1.jpg", "d": "We collect billboard printing waste - Flex and work with local jute artisans to put together this flex bag. This product is handcrafted from unconventional mate", "f": 0}, {"t": "Vintage Sweatshirt Women", "h": "vintage-sweatshirt", "pr": 1999.0, "cp": 2499.0, "ty": "", "tg": ["Classics", "GST 12%", "Sweatshirt", "Women"], "im": "https://cdn.shopify.com/s/files/1/0105/7374/2135/files/1-SHOPIFY_e8997a93-c7a6-4f4c-b10c-c5fdf41c31dc.gif", "d": "The Vintage Sweatshirt is designed to keep your love for it unshakable, even if your plans change. Made with 100% recycled cotton, this sweatshirt showcases emb", "f": 0}], C={"name": "Cancelled Plans", "about": "Apparel and objects made from industrial waste", "cur": "₹", "chips": ["Sweatshirt", "T-shirt", "Hoodie", "Denim Jacket", "Furniture"], "prompts": ["Hoodie under ₹5,000", "Denim jacket", "A gift under ₹1,000", "What's on offer?"], "host": "www.cancelledplans.com", "total": 175, "more": false};
+const money=n=>C.cur+(C.cur==='$'?n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}):Math.round(n).toLocaleString('en-IN'));
+const url=p=>'https://'+C.host+'/products/'+p.h;
+const img=(p,w)=>p.im+'?width='+w;
+document.getElementById('lead').textContent=C.about+'. This preview uses '+C.name+"'s own catalogue, products and prices.";
+(function(){const h=document.getElementById('heropic');h.src=img(P[0],900);h.alt=P[0].t})();
+document.getElementById('foot').textContent='Storefront preview built on the public catalogue of '+C.host+' ('+C.total+(C.more?'+':'')+' products; '+P.length+' searchable). Products, prices and images belong to '+C.name+'. Preview by Syed Hussain Saber.';
+const types=[...new Set(P.filter(p=>p.f).map(p=>p.ty).filter(Boolean))];
+document.getElementById('strip').innerHTML=
+ '<div><b>Real catalogue</b>Every product and price on this page is taken from '+C.host+'.</div>'+
+ '<div><b>Shopping assistant</b>Ask in plain words: budget, occasion, type. It answers from the products below.</div>'+
+ '<div><b>Checkout stays yours</b>Product links go to your existing store.</div>';
+let cur='All';
+function card(p,i){const off=p.cp&&p.cp>p.pr;return '<a class="card" href="'+url(p)+'" target="_blank" rel="noopener"><div class="im"><img src="'+img(p,400)+'" srcset="'+img(p,400)+' 400w, '+img(p,800)+' 800w" sizes="(max-width:760px) 50vw, 240px" width="400" height="500" alt="'+p.t.replace(/"/g,'&quot;')+'" '+(i<4?'':'loading="lazy" ')+'decoding="async">'+(off?'<i>'+Math.round(100-p.pr/p.cp*100)+'% OFF</i>':'')+'</div><h3>'+p.t+'</h3><div class="pr">'+money(p.pr)+(off?'<s>'+money(p.cp)+'</s>':'')+'</div></a>'}
+function render(){const L=cur==='All'?P.filter(p=>p.f):P.filter(p=>p.ty===cur).slice(0,60);document.getElementById('grid').innerHTML=L.map((p,i)=>card(p,i)).join('');document.getElementById('count').textContent=L.length+(cur==='All'?' featured products (assistant searches all '+P.length+')':' products');
+ document.getElementById('chips').innerHTML=['All',...types].map(t=>'<button class="chip'+(t===cur?' on':'')+'" data-t="'+t+'">'+t+'</button>').join('')}
+document.getElementById('chips').onclick=e=>{const t=e.target.dataset.t;if(t){cur=t;render()}};
+render();
+
+/* ---- assistant: plain rules over the catalogue, runs entirely in the browser ---- */
+const STOP=new Set('a an the for me my i to of in on with and or some something any show find want need looking look is are what whats which do you have has can please give get under below above over than less more up upto within around about about rs inr budget price priced options option idea ideas affordable cheap cheapest most best gift gifts present'.split(' '));
+function parse(q){
+  q=q.toLowerCase().replace(/₹|\$|usd|dollars?|rs\.?|inr/g,' ');
+  let max=null,min=null,m;
+  if(m=q.match(/(?:under|below|less than|upto|up to|within|max|<)\s*([\d,]+(?:\.\d+)?)\s*(k)?/)) max=parseFloat(m[1].replace(/,/g,''))*(m[2]?1000:1);
+  if(m=q.match(/(?:above|over|more than|min|>)\s*([\d,]+(?:\.\d+)?)\s*(k)?/)) min=parseFloat(m[1].replace(/,/g,''))*(m[2]?1000:1);
+  if(max===null&&min===null&&(m=q.match(/\b(\d{3,6})\b/))) max=parseFloat(m[1]);
+  const sale=/\b(sale|offer|offers|discount|deal|deals|reduced)\b/.test(q);
+  const words=q.replace(/[\d,\.]+k?/g,' ').split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w)&&!/^(sale|offer|offers|discount|deal|deals|reduced)$/.test(w)).map(w=>w.replace(/(es|s)$/,''));
+  return {max,min,sale,words};
+}
+const stem=w=>w.toLowerCase().replace(/(ies)$/,'y').replace(/(es|s)$/,'');
+const toks=s=>(s.toLowerCase().match(/[a-z]+/g)||[]).map(stem);
+function hit(set,w){if(set.has(w))return true;if(w.length>=5)for(const x of set)if(x.startsWith(w)||w.startsWith(x)&&x.length>=5)return true;return false}
+function score(p,words){const T=new Set(toks(p.t)),Y=new Set(toks(p.ty)),R=new Set(toks(p.tg.join(' ')+' '+p.d));let s=0;for(const w of words){if(hit(T,w))s+=3;else if(hit(Y,w))s+=3;else if(hit(R,w))s+=1}return s}
+function answer(q){
+  const {max,min,sale,words}=parse(q);
+  let L=P.filter(p=>(max===null||p.pr<=max)&&(min===null||p.pr>=min)&&(!sale||(p.cp&&p.cp>p.pr)));
+  let note='';
+  if(words.length){const S=L.map(p=>[score(p,words),p]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+    if(S.length)L=S.map(x=>x[1]);
+    else{ // keyword matched nothing inside the budget
+      const any=P.filter(p=>score(p,words)>0);
+      if(any.length){note="Nothing matching that in your budget among the products I can see. Closest by what you asked:";L=any.sort((a,b)=>Math.abs(a.pr-(max||a.pr))-Math.abs(b.pr-(max||b.pr)))}
+      else{L=[]}}}
+  else L=L.slice().sort((a,b)=>(max?b.pr-a.pr:a.pr-b.pr));
+  L=L.slice(0,4);
+  if(!L.length&&sale&&!words.length)return {t:'Nothing in the catalogue is marked down right now.',p:[]};
+  if(!L.length)return {t:"I couldn't find a match in the catalogue. Try a product type ("+(types.slice(0,3).join(', ')||'e.g. a category')+") or a different budget.",p:[]};
+  const bits=[];if(max!==null)bits.push('under '+money(max));if(min!==null)bits.push('above '+money(min));if(sale)bits.push('on offer');
+  return {t:note||('Here '+(L.length===1?'is the best match':'are '+L.length+' picks')+(bits.length?' '+bits.join(', '):'')+':'),p:L};
+}
+const msgs=document.getElementById('msgs');
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function pcard(p){return '<a class="pc" href="'+url(p)+'" target="_blank" rel="noopener"><div class="t" style="background-image:url(\''+img(p,160)+'\')"></div><div><b>'+p.t+'</b><span>'+money(p.pr)+'</span>'+(p.cp&&p.cp>p.pr?' <s style="opacity:.5;font-size:12px">'+money(p.cp)+'</s>':'')+'</div></a>'}
+function ask(q){q=q.trim();if(!q)return;add('m me',q.replace(/</g,'&lt;'));const a=answer(q);setTimeout(()=>{add('m bot',a.t);a.p.forEach(p=>{const d=document.createElement('div');d.innerHTML=pcard(p);msgs.appendChild(d.firstChild)});msgs.scrollTop=msgs.scrollHeight},350)}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('q');ask(i.value);i.value=''};
+const nice=n=>{const s=C.cur==='$'?[10,15,20,25,30,40,50,75,100,150,200,300,500]:[500,1000,1500,2000,2500,3000,4000,5000,7500,10000,15000,20000,25000,30000,50000,75000,100000];return s.find(x=>x>=n)||Math.ceil(n/10000)*10000};
+(function(){const by={};P.forEach(p=>{if(p.ty)(by[p.ty]=by[p.ty]||[]).push(p)});const top=Object.keys(by).filter(k=>by[k].length>=2&&!/^(wip|gold|silver|misc|other|default)$/i.test(k)).sort((a,b)=>by[b].length-by[a].length).slice(0,3);
+ const ps=top.map(t=>{const m=by[t].map(p=>p.pr).sort((a,b)=>a-b);return t+' under '+C.cur+nice(m[Math.floor(m.length*0.75)]).toLocaleString(C.cur==='$'?'en-US':'en-IN')});
+ if(P.some(p=>p.cp&&p.cp>p.pr))ps.push("What's on offer?");else ps.push('Most affordable options');
+ if(top.length>=2)C.prompts=ps})();
+document.getElementById('sug').innerHTML=C.prompts.map(s=>'<button type="button">'+s+'</button>').join('');
+document.getElementById('sug').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+let greeted=false;
+function openAI(){document.getElementById('ai').classList.add('open');document.getElementById('ai-btn').style.display='none';if(!greeted){greeted=true;add('m bot','Hi! I can help you find something from '+C.name+'. Tell me what you are looking for and your budget.')}setTimeout(()=>document.getElementById('q').focus(),50)}
+function closeAI(){document.getElementById('ai').classList.remove('open');document.getElementById('ai-btn').style.display='flex'}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daughter Earth — storefront preview with AI shopping assistant</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--ink:#1c1d1d;--acc:#3f5b3a;--acc2:#b88a3b;--line:rgba(0,0,0,.12);--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 5vw}
+.logo{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.01em;text-decoration:none}
+nav a{margin-left:22px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;opacity:.75}
+nav a:hover{opacity:1}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:0;min-height:520px;border-bottom:1px solid var(--line)}
+.hero .copy{padding:9vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2);font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,60px);line-height:1.05;font-weight:700}
+.hero p{max-width:46ch;opacity:.8}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:13px 22px;font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.hero .pic{background:#ddd center/cover no-repeat;min-height:320px}
+section{padding:56px 5vw}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-family:var(--serif);font-size:32px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;padding:8px 14px;border-radius:99px;font:500 13px Inter;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
+.card{text-decoration:none;display:block}
+.card .im{aspect-ratio:4/5;background:#e6e2da;border-radius:2px;position:relative;overflow:hidden}.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.card .im i{position:absolute;left:10px;top:10px;background:var(--acc2);color:#fff;font:600 11px Inter;font-style:normal;padding:4px 8px;letter-spacing:.06em}
+.card h3{font:500 15px Inter;margin-top:10px}
+.card .pr{margin-top:2px;font-weight:600}
+.card .pr s{opacity:.5;font-weight:400;margin-left:6px}
+.card:hover .im{filter:brightness(.96)}
+.strip{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:34px 5vw;font-size:14px}
+.strip b{display:block;font-family:var(--serif);font-size:20px;margin-bottom:4px}
+footer{padding:30px 5vw 90px;font-size:12px;opacity:.65;border-top:1px solid var(--line)}
+/* assistant */
+#ai-btn{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--acc);color:#fff;border:0;border-radius:99px;padding:14px 20px;font:600 14px Inter;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+#ai{position:fixed;right:20px;bottom:20px;z-index:60;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 40px));background:#fff;color:#1a1a1a;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+#ai.open{display:flex}
+#ai header{position:static;background:var(--acc);color:#fff;border:0;padding:14px 16px}
+#ai header b{font-family:var(--serif);font-size:17px}
+#ai header small{display:block;opacity:.8;font-size:12px}
+#ai header button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#faf9f7}
+.m{max-width:88%;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.45}
+.m.bot{background:#fff;border:1px solid #eee;align-self:flex-start}
+.m.me{background:var(--acc);color:#fff;align-self:flex-end}
+.pc{display:flex;gap:10px;align-items:center;border:1px solid #eee;background:#fff;border-radius:10px;padding:8px;text-decoration:none;color:inherit;align-self:stretch}
+.pc .t{width:54px;height:66px;background:#eee center/cover;border-radius:6px;flex:none}
+.pc b{font-size:13px;font-weight:500;display:block}
+.pc span{font-size:13px;font-weight:600}
+.sug{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px;background:#faf9f7}
+.sug button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:6px 11px;font:12px Inter;cursor:pointer}
+#f{display:flex;border-top:1px solid #eee}
+#f input{flex:1;border:0;padding:14px;font:14px Inter;outline:0}
+#f button{border:0;background:none;color:var(--acc);font-weight:600;padding:0 16px;cursor:pointer}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{order:-1;min-height:280px}.strip{grid-template-columns:1fr}nav{display:none}#ai{right:6px;bottom:6px;height:calc(100vh - 12px)}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">Daughter Earth</a><nav><a href="#shop">Shop</a><a href="#" onclick="openAI();return false">Ask the assistant</a></nav></header>
+
+<div class="hero">
+  <div class="copy">
+    <div class="eyebrow">Ayurvedic skincare and beauty</div>
+    <h1 id="h1">Daughter Earth</h1>
+    <p id="lead">Ayurvedic skincare and beauty. This preview uses Daughter Earth&#x27;s own catalogue, products and prices.</p>
+    <div class="btns"><a class="btn" href="#shop">Shop the collection</a><button class="btn ghost" onclick="openAI()">Ask the shopping assistant</button></div>
+  </div>
+  <div class="pic"><img id="heropic" src="https://cdn.shopify.com/s/files/1/0010/9055/1869/files/Daughter_Earth_Kumkumadi_Oil.jpg?width=900" alt="Kumkumadi Reborn (Invite-Only)" width="1100" height="900" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+
+<section id="shop">
+  <div class="sh"><div><h2>Shop</h2><p id="count" style="opacity:.65;margin-top:4px"></p></div><div class="chips" id="chips"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="strip" id="strip"></div>
+<footer id="foot"></footer>
+
+<button id="ai-btn" onclick="openAI()">✦ Ask Daughter Earth</button>
+<div id="ai" role="dialog" aria-label="Shopping assistant">
+  <header><div><b>Daughter Earth assistant</b><small>Searches this catalogue. Tell it what you need and your budget.</small></div><button onclick="closeAI()" aria-label="Close">×</button></header>
+  <div id="msgs"></div>
+  <div class="sug" id="sug"></div>
+  <form id="f"><input id="q" placeholder="e.g. something under 2000" autocomplete="off"><button>Send</button></form>
+</div>
+
+<script>
+const P=[{"t": "Kumkumadi Reborn (Invite-Only)", "h": "kumkumadi-oil", "pr": 3500.0, "cp": null, "ty": "", "tg": [], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/Daughter_Earth_Kumkumadi_Oil.jpg", "d": "Timeless Skin-brightening Booster, Reborn. Ultra-concentrated, luxurious Kumkumadi Face Oil crafted with vibrant saffron threads, calming sacred lotus and 30+ t", "f": 1}, {"t": "Busy Day Bossbabe", "h": "busy-day-bossbabe", "pr": 2495.0, "cp": 3245.0, "ty": "WIP", "tg": ["Makeup: Sets"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/Busy_Day_Boss_Babe_Basic_0e30b720-c91e-4878-bc2f-2a533923cda4.png", "d": "You handle life. We’ll handle your skin. One multitasking set to reach for. Zero overwhelm. 100% VEGAN. CRUELTY-FREE. PLANT-BASED", "f": 1}, {"t": "Under the Jamun Tree", "h": "under-the-jamun-tree-plum-lip-gloss", "pr": 975.0, "cp": null, "ty": "", "tg": ["Makeup: Lips"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/utjt-01-hero.jpg", "d": "", "f": 1}, {"t": "Skin & Hair Essential Festive Gift Set", "h": "skin-hair-essential-festive-gift-set", "pr": 4750.0, "cp": 6610.0, "ty": "", "tg": [], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/dfg-diwali.jpg", "d": "Discover our Skin & Hair Essential Festive Gift set, a thoughtful collection of skin and hair essentials for your everyday care. Perfect for a little self-care ", "f": 1}, {"t": "Festive Gift Set", "h": "festive-gift-set", "pr": 6750.0, "cp": 11575.0, "ty": "", "tg": [], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/dfg-tray.jpg", "d": "Nine of our most-loved formulas, from first cleanse to last swipe of gloss, in a soft-gold tin made for giving. Plant-powered, scientifically formulated, made w", "f": 1}, {"t": "The Concentrate", "h": "the-concentrate", "pr": 5000.0, "cp": null, "ty": "", "tg": ["anti aging", "Anti Aging Face Oil", "anti aging serum", "DAUGHTER EARTH", "Daughter Earth Anti Aging Face Oil", "Daughter Earth Anti Aging Face Serum", "Daughter Earth Skincare", "Daughter Earth The Concentrate Face Oil", "natural skincare", "Pink Lotus + Antioxidants Longevity face oil", "Pink Lotus + Antioxidants Longevity face Serum", "skincare regime"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/The-Concentrate_Texture-dropping.gif", "d": "The Concentrate is the first line of defense — a concentrated system of antioxidants and actives that protects the skin you have today and builds resilience for", "f": 1}, {"t": "Jet-Set Glow Kit", "h": "jet-set-glow-kit", "pr": 2195.0, "cp": 3245.0, "ty": "", "tg": [], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/Jetwetglow.png", "d": "Your travel-perfect trio for effortless radiance. Whether you’re boarding a flight, running errands, or hopping between meetings - the Jet-Set Glow Kit keeps yo", "f": 1}, {"t": "The Lipstick Gift Set", "h": "vegan-lipstick-gift-set-of-three-daughter-earth-natural-lipsticks", "pr": 1750.0, "cp": 3525.0, "ty": "", "tg": ["Makeup: Lips", "Phytonutrient Lipstick", "Vegan Lipstick Gift Set of Three"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/The_Nude_wardrobe_with_Swatches.png", "d": "Thoughtfully curated sets of lipsticks that belong beautifully together. Whether you love everyday nudes, timeless classics or rich, deeper colours, there's a t", "f": 1}, {"t": "Kissing Glass Wet Lip Gloss", "h": "kissing-glass-wet-lip-gloss", "pr": 845.0, "cp": 975.0, "ty": "", "tg": ["kissing glass", "Kissing Glass Wet Lip Coat", "lip glass", "lip gloss", "Makeup: Lips", "Transparent Liquid Lipstick", "Vitamin E liquid Lipstick", "Vitamin E Transparent liquid Lipstick", "wet lip coat", "Wet Lip Glass", "Wet Lip Gloss"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/image_41.png", "d": "About Whats Inside Usage + Specs Kissing Glass is a rich, light diffusing Wet Lip Gloss designed to give your precious lips a long wearable, super glossy, cryst", "f": 1}, {"t": "Snowdust Setting Powder", "h": "snowdust-setting-powder", "pr": 1675.0, "cp": 1820.0, "ty": "", "tg": ["Daughter Earth Face Snowdust Setting Powder", "Daughter Earth Setting Powder", "Daughter Earth Snowdust Setting Powder", "Face Setting Powder", "Makeup: Face", "Setting Powder", "Snowdust Setting Powder"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/products/SnowdustSettingPowder13.jpg", "d": "About Whats Inside Usage + Specs Setting Powder of your dreams. Light as air, and locks your makeup into place with a matte airbrushed finish, while allowing yo", "f": 1}, {"t": "Fifty Botanicals Hair Elixir", "h": "fifty-botanicals-hair-elixir", "pr": 2495.0, "cp": null, "ty": "", "tg": ["50 Botanicals Ayurvedic Hair Oil for Hair Growth", "Ayurvedic Hair Growth oil", "Ayurvedice Hair oil", "Best hair growth Oil", "Best Hair Oil", "Best Indian Hair Elixir", "Daughter Earth Fifty Botanicals Hair Elixir", "Fifty Botanicals Hair Elixir", "Hair oil for Hair growth", "Natural Hair Oil", "Natural Hair oil for Hair Growth"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/HairElixir_AwardWinner_Listing.png", "d": "Winner: Best Hair Oil, Grazia Indie Beauty Superstars 2026. Description Whats Inside Usage + Spec Intense Hair and Scalp Treatment Elixir with 50+ Ayurvedic bot", "f": 1}, {"t": "Takeoff Mist", "h": "takeoff-mist", "pr": 975.0, "cp": null, "ty": "", "tg": ["Ayurvedic", "ayurvedic face toner", "Beauty Gift", "Bi-Phasic Face Mist", "DAUGHTER EARTH", "Daughter Earth Skincare", "Diwali Gift Set", "Face Mist", "Gift Set", "Natural", "natural skincare", "skincare regime", "Takeoff Mist", "Toner"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/Takeoff_mist_spray_s.png", "d": "Launch Offer: 15% OFF (auto-applied at checkout) A breath of fresh air for your skin. Takeoff Mist is India’s first in-flight skincare mist that quenches thirst", "f": 1}, {"t": "Pro Concealer + Corrector Combo", "h": "pro-concealer-corrector-combo", "pr": 1695.0, "cp": 2125.0, "ty": "", "tg": ["Makeup: Face"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/concealer_corrector_combo_2.png", "d": "Launch Offer: 20% OFF + Get a Lip and Cheek tint FREE with every order! (Automatically added at checkout.) About Ingredients Usage + Specs Conceal. Correct. Bri", "f": 1}, {"t": "Kumkumadi Color Corrector", "h": "kumkumadi-color-corrector", "pr": 875.0, "cp": null, "ty": "", "tg": ["Color Corrector", "DAUGHTER EARTH", "Daughter Earth clean makeup", "Daughter Earth Color corrector", "Daughter Earth Kumkumadi Color Corrector", "Kumkumadi Color Corrector", "Kumkumadi Color Corrector and Concealer", "Kumkumadi Color Corrector for Dark spots", "Kumkumadi Color Corrector for pigmentation", "Makeup: Face", "Natural Color Corrector", "natural skincare", "Orange Color Corrector"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/Daughter_Earth_Color_corrector.png", "d": "Launch Offer: 15% OFF (Automatically added at checkout.) About Ingredients Usage + Specs Correct. Brighten. Care. A bright orange corrector powered by Kumkumadi", "f": 1}, {"t": "Clean Dream Beginners Makeup Kit", "h": "clean-dream-beginners-makeup-kit", "pr": 2495.0, "cp": 4275.0, "ty": "", "tg": ["Makeup: Sets"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/CleanDreamBeginnersMakeupStarterKit_21oct.png", "d": "The Clean Dream is a beginners makeup set with easy to use, quick and gentle yet heavy-duty treats. We picked the most impactful yet effortless makeup treats fo", "f": 1}, {"t": "The Gentle Cleanser", "h": "the-gentle-cleanser", "pr": 895.0, "cp": null, "ty": "", "tg": [], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/GENTLECLEANSER02_1.png", "d": "Powered by fermented chia broth and fruit enzymes, this refreshing gel cleanser gently removes dirt and impurities without stripping essential moisture. Leaves ", "f": 1}, {"t": "Lip and Cheek Tints", "h": "lip-and-cheek-tints-with-vitamin-e-1", "pr": 795.0, "cp": null, "ty": "", "tg": [], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/Lip-_-Cheek-Tints-Landing-page-GIF.gif", "d": "BUY 1, GET 1 FREE. Add both shades to your cart. Cult Favorite, Industry-defining, Country's first vegan lip tints. 100% Vegan Vitamin E enriched Lip & Cheek Ti", "f": 1}, {"t": "100% Vegan Vitamin-E Lip & Cheek Tint | Original Pink", "h": "vegan-lipstick-vitamin-e-lip-cheek-tint", "pr": 795.0, "cp": 975.0, "ty": "", "tg": ["lip & cheek stain", "natural blush", "natural cosmetics", "natural lipstick", "organic blush", "organic cosmetic", "organic lip and cheek tint", "organic lip color", "organic lipstick", "tinted lip balm", "vegan blush", "vegan cheek blush", "vegan cosmetics", "vegan lip color"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/products/L_C_01_02_1.jpg", "d": "(Special Launch Pricing) 100% Vegan and nutri-active , Vitamin E enriched Lip & Cheek Colour (The Original Pink)that is clean, safe and kind. Gives your lips an", "f": 1}, {"t": "Ripe by Daughter Earth", "h": "ripe-by-daughter-earth", "pr": 1295.0, "cp": null, "ty": "", "tg": ["balancing cleanser", "Ripe by Daughter Earth", "RIPE Face Wash", "RIPE Moisturiser", "RIPE Regime", "RIPE SKIN CARE", "RIPE Super Cream"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/SuperCreamCleanserRegimeListingImagesMobile_1.png", "d": "We are out of stock and are working on a fresh batch. We'd rather you wait, but if you need an emergency stash, write to our customer service team at hello@daug", "f": 1}, {"t": "Vitamin E Lip and Cheek Tints", "h": "lct-lp1", "pr": 795.0, "cp": null, "ty": "", "tg": [], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/Lip-_-Cheek-Tints-Landing-page-GIF_4745b5eb-eacb-4145-9375-623a4d5f7e0a.gif", "d": "", "f": 1}, {"t": "SPF 50 Sunnydip Hybrid Sunscreen with Vitamin C + Sea Kelp", "h": "sunnydip-hybrid-sunscreen-with-vitamin-c-spf-50-pa", "pr": 995.0, "cp": 1295.0, "ty": "", "tg": ["Natural sunscreen with SPF50", "nautal sunscreen", "SPF 50 Sunnydip Hybrid Sunscreen with Vitamin C + Sea Kelp", "SPF50", "Sunscreen spf50", "Sunscreen with Vitamin C"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/SPF50HybridSunscreenListing01.jpg", "d": "", "f": 1}, {"t": "Lip and Cheek Tints with Vitamin E", "h": "lip-and-cheek-tint", "pr": 795.0, "cp": null, "ty": "", "tg": ["Makeup: Lips"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/products/Lip-_-Cheek-Tints-Landing-page-GIF_66a7acc9-fbc6-4034-bb64-2a88ac965392.gif", "d": "", "f": 1}, {"t": "Purple Blush", "h": "purple-blush", "pr": 895.0, "cp": 975.0, "ty": "", "tg": ["Blush", "Makeup: Face", "Purple Blush", "Purple Blush with Java Plum + Vitamin E"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/products/PurpleBlushListing-Main.jpg", "d": "Description Whats Inside Usage + Spec Space- kissed and Otherworldly Purple Blush. Creamy, Plant-powered formula that blends effortlessly with a texture that fe", "f": 1}, {"t": "Purple Rice + Quinoa The Shampoo & The Conditioner", "h": "purple-rice-shampoo-conditioner", "pr": 1500.0, "cp": 1875.0, "ty": "", "tg": ["DAUGHTER EARTH", "Daughter earth Conditioner", "Daughter earth Natural Conditioner", "Daughter earth Natural Shampoo", "Daughter earth paraben and sulphate free shampo0", "Daughter Earth Shampoo", "Daughter earth The Conditioner", "Daughter earth The Shampoo", "Daughter earth The Shampoo + The Conditioner", "Natual Shampoo", "Natural Conditioner", "paraben and sulphate free conditioner", "paraben and sulphate free shampoo", "Purple Rice + Quinoa The Conditioner", "Purple Rice + Quinoa The Shampoo"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/products/ProductSpecSheet_3.jpg", "d": "{ \"__shgImageElements\": { \"uuid\": \"s-5b581672-c6dd-461e-be9b-c786fa2ec6d3\" } } { \"__shgImageElements\": { \"uuid\": \"s-09c64e37-8730-464e-8c41-4cc7a45f0977\" } } { ", "f": 1}, {"t": "The Concealer", "h": "the-concealer", "pr": 1250.0, "cp": null, "ty": "", "tg": ["Ayurvedic", "Beauty Gift", "Cappuccino The Concealer", "cream concealer", "DAUGHTER EARTH", "Daughter Earth Cappuccino The Concealer", "Daughter Earth clean makeup", "Daughter Earth Concealer", "Daughter Earth Latte The Concealer", "Daughter earth Mocha The Concealer", "Daughter Earth Skincare", "Daughter Earth The Concealer", "Frappe The Concealer", "Gift Set", "Latte The Concealer", "Makeup: Face", "Mocha The Concealer", "Natural", "Natural Concealers", "natural skincare", "skincare regime", "The Concealer", "Vanilla The Concealer"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/products/TheConcealer01.png", "d": "A skin-like concealer that does it all—creases don’t stand a chance, dark circles don’t either. Breathable , High Pigment, Skin-Like Concealer . Skincare Infuse", "f": 0}, {"t": "Phytonutrient Lipstick", "h": "daughter-earth-lipstick", "pr": 875.0, "cp": 1175.0, "ty": "", "tg": ["100% Vegan Lipstick", "Ambrosia Lipstick", "AMBROSIA PINK lipstick", "antioxidant", "Atomic Red Lipstick", "Ayurvedic", "Beauty Gift", "Brown Lipstick", "Clean Lipstick", "Coral Lipstick", "Coral Sunset lipstick", "DAUGHTER EARTH", "Daughter earth Natural Lipstick", "Daughter Earth Skincare", "Diwali Gift Set", "Dreamy Lillac Lipstick", "Gift Set", "Gypsy Rose Lipstick", "Lilac Lipstick", "Lipstick", "Lipstick gift set", "Makeup: Lips", "Midnight Mocha Lipstick", "Natural", "Natural Lipstick", "natural skincare", "Nude lipstick", "Phytonutrient Lipstick", "pink lipstick", "Red lipstick", "skincare regime", "Sultry Cocoa Lipstick", "Vegan Lipstick", "Weightless Lipstick", "Weightless Moisture Matte lipstick"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/files/BulletLipstick_Website_1.png", "d": "Offer: BUY 2 GET 1 Lipstick Complimentary in a beautiful golden tin! 100% Vegan active nutrient packed weightless buttery lipsticks that are clean, safe and kin", "f": 0}, {"t": "Clean Pigments - Set of Three Lip & Cheek Tints", "h": "clean-pigments-set-of-three-lip-cheek-tints", "pr": 1440.0, "cp": 2925.0, "ty": "", "tg": ["Makeup: Lips"], "im": "https://cdn.shopify.com/s/files/1/0010/9055/1869/products/DaughterEarthL_CTIntTrioGiftSet-05.jpg", "d": "100% Vegan and nutri-active , Vitamin E enriched Lip & Cheek Tints in three bright and beautiful colors: The Original Pink , Coffee Nude and Pinot Noir (Purple-", "f": 0}], C={"name": "Daughter Earth", "about": "Ayurvedic skincare and beauty", "cur": "₹", "chips": ["Lip gloss", "Gift set", "Serum", "Oil", "Face"], "prompts": ["Gift set under ₹3,000", "Lip gloss options", "Sunscreen", "What's on offer?"], "host": "daughter.earth", "total": 31, "more": false};
+const money=n=>C.cur+(C.cur==='$'?n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}):Math.round(n).toLocaleString('en-IN'));
+const url=p=>'https://'+C.host+'/products/'+p.h;
+const img=(p,w)=>p.im+'?width='+w;
+document.getElementById('lead').textContent=C.about+'. This preview uses '+C.name+"'s own catalogue, products and prices.";
+(function(){const h=document.getElementById('heropic');h.src=img(P[0],900);h.alt=P[0].t})();
+document.getElementById('foot').textContent='Storefront preview built on the public catalogue of '+C.host+' ('+C.total+(C.more?'+':'')+' products; '+P.length+' searchable). Products, prices and images belong to '+C.name+'. Preview by Syed Hussain Saber.';
+const types=[...new Set(P.filter(p=>p.f).map(p=>p.ty).filter(Boolean))];
+document.getElementById('strip').innerHTML=
+ '<div><b>Real catalogue</b>Every product and price on this page is taken from '+C.host+'.</div>'+
+ '<div><b>Shopping assistant</b>Ask in plain words: budget, occasion, type. It answers from the products below.</div>'+
+ '<div><b>Checkout stays yours</b>Product links go to your existing store.</div>';
+let cur='All';
+function card(p,i){const off=p.cp&&p.cp>p.pr;return '<a class="card" href="'+url(p)+'" target="_blank" rel="noopener"><div class="im"><img src="'+img(p,400)+'" srcset="'+img(p,400)+' 400w, '+img(p,800)+' 800w" sizes="(max-width:760px) 50vw, 240px" width="400" height="500" alt="'+p.t.replace(/"/g,'&quot;')+'" '+(i<4?'':'loading="lazy" ')+'decoding="async">'+(off?'<i>'+Math.round(100-p.pr/p.cp*100)+'% OFF</i>':'')+'</div><h3>'+p.t+'</h3><div class="pr">'+money(p.pr)+(off?'<s>'+money(p.cp)+'</s>':'')+'</div></a>'}
+function render(){const L=cur==='All'?P.filter(p=>p.f):P.filter(p=>p.ty===cur).slice(0,60);document.getElementById('grid').innerHTML=L.map((p,i)=>card(p,i)).join('');document.getElementById('count').textContent=L.length+(cur==='All'?' featured products (assistant searches all '+P.length+')':' products');
+ document.getElementById('chips').innerHTML=['All',...types].map(t=>'<button class="chip'+(t===cur?' on':'')+'" data-t="'+t+'">'+t+'</button>').join('')}
+document.getElementById('chips').onclick=e=>{const t=e.target.dataset.t;if(t){cur=t;render()}};
+render();
+
+/* ---- assistant: plain rules over the catalogue, runs entirely in the browser ---- */
+const STOP=new Set('a an the for me my i to of in on with and or some something any show find want need looking look is are what whats which do you have has can please give get under below above over than less more up upto within around about about rs inr budget price priced options option idea ideas affordable cheap cheapest most best gift gifts present'.split(' '));
+function parse(q){
+  q=q.toLowerCase().replace(/₹|\$|usd|dollars?|rs\.?|inr/g,' ');
+  let max=null,min=null,m;
+  if(m=q.match(/(?:under|below|less than|upto|up to|within|max|<)\s*([\d,]+(?:\.\d+)?)\s*(k)?/)) max=parseFloat(m[1].replace(/,/g,''))*(m[2]?1000:1);
+  if(m=q.match(/(?:above|over|more than|min|>)\s*([\d,]+(?:\.\d+)?)\s*(k)?/)) min=parseFloat(m[1].replace(/,/g,''))*(m[2]?1000:1);
+  if(max===null&&min===null&&(m=q.match(/\b(\d{3,6})\b/))) max=parseFloat(m[1]);
+  const sale=/\b(sale|offer|offers|discount|deal|deals|reduced)\b/.test(q);
+  const words=q.replace(/[\d,\.]+k?/g,' ').split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w)&&!/^(sale|offer|offers|discount|deal|deals|reduced)$/.test(w)).map(w=>w.replace(/(es|s)$/,''));
+  return {max,min,sale,words};
+}
+const stem=w=>w.toLowerCase().replace(/(ies)$/,'y').replace(/(es|s)$/,'');
+const toks=s=>(s.toLowerCase().match(/[a-z]+/g)||[]).map(stem);
+function hit(set,w){if(set.has(w))return true;if(w.length>=5)for(const x of set)if(x.startsWith(w)||w.startsWith(x)&&x.length>=5)return true;return false}
+function score(p,words){const T=new Set(toks(p.t)),Y=new Set(toks(p.ty)),R=new Set(toks(p.tg.join(' ')+' '+p.d));let s=0;for(const w of words){if(hit(T,w))s+=3;else if(hit(Y,w))s+=3;else if(hit(R,w))s+=1}return s}
+function answer(q){
+  const {max,min,sale,words}=parse(q);
+  let L=P.filter(p=>(max===null||p.pr<=max)&&(min===null||p.pr>=min)&&(!sale||(p.cp&&p.cp>p.pr)));
+  let note='';
+  if(words.length){const S=L.map(p=>[score(p,words),p]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+    if(S.length)L=S.map(x=>x[1]);
+    else{ // keyword matched nothing inside the budget
+      const any=P.filter(p=>score(p,words)>0);
+      if(any.length){note="Nothing matching that in your budget among the products I can see. Closest by what you asked:";L=any.sort((a,b)=>Math.abs(a.pr-(max||a.pr))-Math.abs(b.pr-(max||b.pr)))}
+      else{L=[]}}}
+  else L=L.slice().sort((a,b)=>(max?b.pr-a.pr:a.pr-b.pr));
+  L=L.slice(0,4);
+  if(!L.length&&sale&&!words.length)return {t:'Nothing in the catalogue is marked down right now.',p:[]};
+  if(!L.length)return {t:"I couldn't find a match in the catalogue. Try a product type ("+(types.slice(0,3).join(', ')||'e.g. a category')+") or a different budget.",p:[]};
+  const bits=[];if(max!==null)bits.push('under '+money(max));if(min!==null)bits.push('above '+money(min));if(sale)bits.push('on offer');
+  return {t:note||('Here '+(L.length===1?'is the best match':'are '+L.length+' picks')+(bits.length?' '+bits.join(', '):'')+':'),p:L};
+}
+const msgs=document.getElementById('msgs');
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function pcard(p){return '<a class="pc" href="'+url(p)+'" target="_blank" rel="noopener"><div class="t" style="background-image:url(\''+img(p,160)+'\')"></div><div><b>'+p.t+'</b><span>'+money(p.pr)+'</span>'+(p.cp&&p.cp>p.pr?' <s style="opacity:.5;font-size:12px">'+money(p.cp)+'</s>':'')+'</div></a>'}
+function ask(q){q=q.trim();if(!q)return;add('m me',q.replace(/</g,'&lt;'));const a=answer(q);setTimeout(()=>{add('m bot',a.t);a.p.forEach(p=>{const d=document.createElement('div');d.innerHTML=pcard(p);msgs.appendChild(d.firstChild)});msgs.scrollTop=msgs.scrollHeight},350)}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('q');ask(i.value);i.value=''};
+const nice=n=>{const s=C.cur==='$'?[10,15,20,25,30,40,50,75,100,150,200,300,500]:[500,1000,1500,2000,2500,3000,4000,5000,7500,10000,15000,20000,25000,30000,50000,75000,100000];return s.find(x=>x>=n)||Math.ceil(n/10000)*10000};
+(function(){const by={};P.forEach(p=>{if(p.ty)(by[p.ty]=by[p.ty]||[]).push(p)});const top=Object.keys(by).filter(k=>by[k].length>=2&&!/^(wip|gold|silver|misc|other|default)$/i.test(k)).sort((a,b)=>by[b].length-by[a].length).slice(0,3);
+ const ps=top.map(t=>{const m=by[t].map(p=>p.pr).sort((a,b)=>a-b);return t+' under '+C.cur+nice(m[Math.floor(m.length*0.75)]).toLocaleString(C.cur==='$'?'en-US':'en-IN')});
+ if(P.some(p=>p.cp&&p.cp>p.pr))ps.push("What's on offer?");else ps.push('Most affordable options');
+ if(top.length>=2)C.prompts=ps})();
+document.getElementById('sug').innerHTML=C.prompts.map(s=>'<button type="button">'+s+'</button>').join('');
+document.getElementById('sug').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+let greeted=false;
+function openAI(){document.getElementById('ai').classList.add('open');document.getElementById('ai-btn').style.display='none';if(!greeted){greeted=true;add('m bot','Hi! I can help you find something from '+C.name+'. Tell me what you are looking for and your budget.')}setTimeout(()=>document.getElementById('q').focus(),50)}
+function closeAI(){document.getElementById('ai').classList.remove('open');document.getElementById('ai-btn').style.display='flex'}
+</script>
+</body>
+</html>
