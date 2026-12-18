@@ -8,4 +8,5 @@ arm: unsplash.com/photos/MOT1EDUYJTU
 vine: unsplash.com/photos/HkpQybggh2Y
 feet: unsplash.com/photos/2ua0cJOS1lY
 Fonts: Rozha One and Mukta (SIL Open Font License).
-Mehndi motifs, marigold garland and cone drawing: made for this preview.
+Logo: NM Neha Mehendi Artist's own logo, belongs to her.
+Mehndi motifs, flower garland and cone drawing: made for this preview.
